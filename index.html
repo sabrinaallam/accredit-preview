@@ -1,0 +1,715 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mock-up C: Wall planner | Accredit My Clinic</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f7f8f8; --ink:#10151c; --ink-2:#47505c; --line:#c3cad2; --line-2:#dfe4e8;
+  --weekend:#e8ecef; --orange:#ff6a3d; --orange-deep:#c23c12; --span:#ffd8ca;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Schibsted Grotesk",system-ui,sans-serif;font-size:16px;line-height:1.45;accent-color:var(--orange-deep)}
+::selection{background:var(--orange);color:var(--ink)}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--orange-deep);outline-offset:2px}
+
+.top{background:var(--ink);color:#fff;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 40px}
+.brand{font-weight:800;font-size:18px;letter-spacing:-.01em;text-decoration:none}
+.top nav{display:flex;gap:28px;align-items:center}
+.top nav a{font-size:15px;font-weight:500;text-decoration:none;color:#dfe4e8;padding:4px 0;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
+.top nav a:hover{color:#fff;border-color:var(--orange)}
+.top nav a.touch{color:var(--ink);background:#fff;padding:8px 15px;border-radius:999px;border:0;font-weight:700}
+.top nav a.touch:hover{background:var(--orange)}
+
+.head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;padding:34px 40px 26px;align-items:end}
+h1{margin:0;font-weight:900;font-size:clamp(46px,5.1vw,74px);line-height:.94;letter-spacing:-.035em;text-wrap:balance}
+.lead{margin:18px 0 0;font-size:18.5px;line-height:1.5;max-width:35em;color:var(--ink-2)}
+
+.when{border:2px solid var(--ink);background:#fff;padding:18px 22px 20px;display:grid;grid-template-columns:1fr auto;gap:6px 22px;align-items:end}
+.when label{grid-column:1/-1;font-weight:800;font-size:21px;letter-spacing:-.015em}
+.when input{font:inherit;font-size:19px;font-weight:700;color:var(--ink);border:2px solid var(--ink);background:var(--paper);padding:9px 12px;height:48px;min-width:0;width:100%}
+.count{font-variant-numeric:tabular-nums;font-weight:900;font-size:50px;line-height:.9;letter-spacing:-.03em;white-space:nowrap;text-align:right}
+.count small{display:block;font-weight:600;font-size:14px;letter-spacing:0;color:var(--ink-2);margin-top:6px}
+.when p{grid-column:1/-1;margin:6px 0 8px;font-size:15px;color:var(--ink-2)}
+.cta{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;background:var(--orange);color:var(--ink);font-weight:800;font-size:18px;text-decoration:none;padding:14px 18px;transition:background .2s}
+.cta:hover{background:#ff8259}
+.cta svg{width:22px;height:22px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.cta:hover svg{transform:translateX(4px)}
+
+/* the planner itself */
+.wrap{padding:0 40px 14px}
+.grid{border-top:2px solid var(--ink);border-left:1px solid var(--line);position:relative}
+.row{display:grid;grid-template-columns:86px repeat(31,minmax(0,1fr))}
+.row > *{border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.row.hd > *{height:24px;display:grid;place-items:center;font-size:12px;font-weight:700;color:var(--ink-2);background:#fff}
+.m{display:flex;align-items:center;padding-left:10px;font-weight:800;font-size:14.5px;letter-spacing:-.005em;background:#fff;white-space:nowrap}
+.m span{font-weight:500;color:var(--ink-2);margin-left:5px;font-size:12.5px}
+.d{appearance:none;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;height:37px;padding:0;font:inherit;font-size:10.5px;font-weight:600;color:#5b646f;cursor:pointer;position:relative;display:grid;place-items:center}
+.d.we{background:var(--weekend)}
+.d.x{cursor:default;background:repeating-linear-gradient(135deg,transparent 0 5px,var(--line-2) 5px 6px)}
+.d.past{cursor:default;color:#8a929b;background-image:repeating-linear-gradient(135deg,transparent 0 5px,var(--line-2) 5px 6px)}
+.d.span::before{content:"";position:absolute;inset:0;background:var(--span);transform-origin:left;animation:sweep .28s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--k)*5ms)}
+.d i{position:relative;font-style:normal}
+.d.span{color:#7a2a10}
+.d.today{background:var(--ink);color:#fff}
+.d.pick{color:var(--ink);z-index:2}
+.d.pick::before{content:"";position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--orange);box-shadow:0 3px 7px -2px rgba(120,40,10,.55);animation:stick .45s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--k)*5ms)}
+.d.pick i{font-weight:900;font-size:13px}
+.d:not(.past):not(.x):not(.today):not(.pick):hover{box-shadow:inset 0 0 0 2px var(--orange-deep);color:var(--ink)}
+.flag{position:absolute;bottom:calc(100% + 9px);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:12.5px;font-weight:800;padding:4px 9px;background:var(--ink);color:#fff;pointer-events:none;z-index:3}
+.flag.r{left:auto;right:-4px;transform:none}
+.flag.l{left:-4px;transform:none}
+.d.pick .flag{background:var(--orange-deep)}
+@keyframes sweep{from{transform:scaleX(0)}}
+@keyframes stick{from{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.d.span::before,.d.pick::before{animation:none}}
+
+.key{display:flex;gap:26px;align-items:center;padding:10px 0 0;font-size:13.5px;color:var(--ink-2)}
+.key span{display:inline-flex;align-items:center;gap:8px}
+.key i{width:16px;height:16px;display:inline-block;border:1px solid var(--line)}
+.key .k1{background:var(--ink);border-color:var(--ink)}.key .k2{background:var(--span)}.key .k3{background:var(--orange);border-color:var(--orange);border-radius:50%}
+.key em{margin-left:auto;font-style:normal}
+
+/* next section */
+.back{background:var(--ink);color:#fff;padding:80px 40px 92px}
+.back h2{margin:0 0 14px;font-weight:900;font-size:clamp(38px,4.2vw,60px);line-height:.98;letter-spacing:-.03em;max-width:16em}
+.back > p{margin:0 0 44px;font-size:18.5px;color:#cfd5db;max-width:36em}
+.track{display:grid;grid-template-columns:repeat(3,1fr);border-top:2px solid #fff}
+.track div{padding:22px 28px 0 0;position:relative}
+.track div + div{padding-left:28px;border-left:1px solid #47505c}
+.track div::before{content:"";position:absolute;top:-9px;left:0;width:16px;height:16px;border-radius:50%;background:#fff}
+.track div + div::before{left:-8px}
+.track div:last-child::before{background:var(--orange);width:24px;height:24px;top:-13px;left:auto;right:0}
+.track h3{margin:0 0 8px;font-weight:800;font-size:25px;letter-spacing:-.02em}
+.track p{margin:0;font-size:16.5px;color:#cfd5db;max-width:26em}
+
+/* ---------- the rest of the home page ---------- */
+html{scroll-behavior:smooth}
+.skip{position:absolute;left:-9999px;top:10px;background:var(--orange);color:var(--ink);font-weight:800;padding:10px 14px;z-index:10;text-decoration:none}
+.skip:focus{left:10px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.back :focus-visible,.last :focus-visible{outline-color:var(--orange)}
+
+.sec{padding:104px 40px}
+.sec h2,.last h2{margin:0;font-weight:900;font-size:clamp(34px,3.7vw,54px);line-height:1;letter-spacing:-.03em;text-wrap:balance}
+.sec h3{margin:0;font-weight:800;font-size:23px;line-height:1.15;letter-spacing:-.02em}
+.sec p{margin:0}
+.lede{font-size:18.5px;line-height:1.5;color:var(--ink-2);max-width:34em}
+.sec-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end;margin-bottom:56px}
+.sec a:not(.btn){font-weight:700;text-decoration-thickness:2px;text-decoration-color:var(--orange);transition:color .2s}
+.sec a:not(.btn):hover{color:var(--orange-deep)}
+
+.btn{display:inline-flex;align-items:center;justify-content:space-between;gap:16px;background:var(--orange);color:var(--ink);border:2px solid var(--orange);font-weight:800;font-size:18px;line-height:1.2;text-decoration:none;padding:13px 17px;transition:background .2s,border-color .2s,color .2s}
+.btn:hover{background:#ff8259;border-color:#ff8259}
+.btn .ic{width:22px;height:22px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.btn:hover .ic{transform:translateX(4px)}
+.btn.line{background:transparent;border-color:var(--ink)}
+.btn.line:hover{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* agencies */
+.agencies{margin:56px 40px 0;padding:22px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:16px 48px}
+.agencies p{margin:0;font-size:17px;color:var(--ink-2);max-width:34em}
+.agencies ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap}
+.agencies li{font-weight:800;font-size:17px;padding:3px 24px;border-left:1px solid var(--line)}
+.agencies li:first-child{padding-left:0;border-left:0}
+.agencies li:last-child{padding-right:0}
+
+/* who we work with */
+.who-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:48px;border-top:2px solid var(--ink)}
+.who-list li{padding:28px 0 32px;border-bottom:1px solid var(--line)}
+.who-list p{margin-top:9px;font-size:17px;color:var(--ink-2);max-width:30em}
+
+/* the four situations */
+.pain{background:var(--weekend)}
+.sit{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.sit li{display:grid;grid-template-columns:86px minmax(0,1fr);align-items:baseline;padding:22px 0 24px;border-bottom:1px solid var(--line)}
+.sit span{font-weight:800;font-size:14.5px}
+.sit p{font-weight:700;font-size:clamp(21px,2.1vw,28px);line-height:1.2;letter-spacing:-.02em;max-width:30em}
+.pain-close{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:20px 40px;margin-top:44px}
+.pain-close p{font-weight:800;font-size:25px;letter-spacing:-.02em}
+
+/* what we do */
+.services .lede{margin-top:18px}
+.svcs{margin-top:56px;border-bottom:1px solid var(--line)}
+.svc{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,5fr) minmax(0,3fr);gap:0 48px;padding:36px 0 40px;border-top:1px solid var(--line)}
+.svc:first-child{border-top:2px solid var(--ink)}
+.svc h3{font-size:27px;line-height:1.08;max-width:12em}
+.svc p{font-size:17.5px;color:var(--ink-2);max-width:34em}
+.tags{list-style:none;margin:0;padding:0;font-size:15px;font-weight:600}
+.tags li{padding:8px 0;border-bottom:1px solid var(--line-2)}
+.tags li:first-child{padding-top:3px}
+.tags li:last-child{border-bottom:0}
+
+/* 6th edition */
+.notice{padding:0 40px}
+.notice-box{border:2px solid var(--ink);background:#fff;padding:36px 38px 34px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px 48px;align-items:start}
+.notice-box h2{margin:0;font-weight:900;font-size:clamp(27px,2.7vw,38px);line-height:1.02;letter-spacing:-.025em;text-wrap:balance}
+.notice-box p{margin:0;font-size:17.5px;color:var(--ink-2);max-width:36em}
+.notice-foot{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px 28px;margin-top:24px}
+.notice-foot span{display:inline-flex;align-items:center;gap:9px;font-size:14.5px;color:var(--ink-2)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--orange);flex:none}
+.go{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:17px;text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--orange);transition:color .2s}
+.go:hover{color:var(--orange-deep)}
+.go .ic{width:18px;height:18px;transition:transform .3s cubic-bezier(.16,1,.3,1)}
+.go:hover .ic{transform:translateX(3px)}
+
+/* packages */
+.pkgs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.pkg{display:flex;flex-direction:column;padding:30px 34px 36px}
+.pkg:first-child{padding-left:0}
+.pkg:last-child{padding-right:0}
+.pkg + .pkg{border-left:1px solid var(--line)}
+.pkg.feature{background:#fff}
+.pkg-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 14px}
+.pkg h3{font-weight:900;font-size:30px;letter-spacing:-.025em}
+.badge{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:14.5px}
+.price{font-weight:900;font-size:58px;line-height:1;letter-spacing:-.035em;margin:16px 0 14px}
+.pkg .fit{font-size:16.5px;color:var(--ink-2);max-width:26em;padding-bottom:24px}
+.pkg .plus{font-weight:800;font-size:15.5px;padding-bottom:8px}
+.ticks{list-style:none;margin:0;padding:0;font-size:16px}
+.ticks li{display:grid;grid-template-columns:17px minmax(0,1fr);gap:11px;padding:9px 0;border-top:1px solid var(--line-2)}
+.ticks .ic{width:17px;height:17px;margin-top:3px}
+.pkg .btn{align-self:flex-start;margin-top:28px}
+.pkg-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 32px;margin-top:18px;font-size:15px;color:var(--ink-2)}
+@media (min-width:1001px){@supports (grid-template-rows:subgrid){
+  .pkg{display:grid;grid-template-rows:subgrid;grid-row:span 6}
+  .pkg .btn{justify-self:start;align-self:end}
+}}
+
+summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:24px;font-weight:800;letter-spacing:-.015em;transition:color .2s}
+summary::-webkit-details-marker{display:none}
+summary:hover{color:var(--orange-deep)}
+.pm{flex:none;width:18px;height:18px;position:relative}
+.pm::before,.pm::after{content:"";position:absolute;left:0;right:0;top:8px;height:2px;background:currentColor;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.pm::after{transform:rotate(90deg)}
+details[open] > summary .pm::after{transform:none}
+
+.compare{margin-top:48px;border-top:2px solid var(--ink);border-bottom:1px solid var(--line)}
+.compare summary{font-size:21px;padding:20px 0}
+.table-scroll{overflow-x:auto;margin-bottom:28px;scrollbar-color:var(--ink-2) var(--line-2)}
+.cmp{width:100%;min-width:540px;border-collapse:collapse;font-size:16px;background:#fff}
+.cmp th,.cmp td{padding:12px 14px;border:1px solid var(--line);text-align:center;vertical-align:middle}
+.cmp thead th{background:var(--ink);border-color:var(--ink);color:#fff;font-weight:800;font-size:15px}
+.cmp thead th + th{border-left-color:#47505c}
+.cmp th:first-child{text-align:left}
+.cmp tbody th{font-weight:500}
+.cmp td{width:16%}
+.cmp td.hl{background:var(--weekend)}
+.cmp .ic{width:18px;height:18px;display:block;margin:0 auto}
+.cmp .n .ic{stroke:#8a929b;stroke-width:2}
+
+/* about */
+.about{background:var(--weekend)}
+.about h2{font-size:clamp(30px,3.2vw,46px);line-height:1.05;max-width:21em}
+.about-grid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:start;margin-top:52px}
+.about-copy p{font-size:18px;line-height:1.5;color:var(--ink-2);max-width:34em}
+.about-copy p + p{margin-top:16px}
+.facts{margin:0;border-top:2px solid var(--ink)}
+.facts div{padding:16px 0 17px;border-bottom:1px solid var(--line)}
+.facts dt{font-weight:800;font-size:19px;letter-spacing:-.015em}
+.facts dd{margin:3px 0 0;font-size:15.5px;color:var(--ink-2)}
+
+/* faq */
+.faq-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:48px;align-items:start}
+.faq-side p{margin-top:18px;font-size:17px;color:var(--ink-2);max-width:22em}
+.faq-side a{overflow-wrap:anywhere}
+.faq{border-top:2px solid var(--ink)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{font-size:19.5px;line-height:1.25;padding:19px 0}
+.faq .ans{padding:0 44px 24px 0}
+.faq .ans p{font-size:17px;line-height:1.5;color:var(--ink-2);max-width:38em}
+
+/* closing call to action */
+.last{background:var(--ink);color:#fff;padding:96px 40px 104px;display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:48px;align-items:end}
+.last h2{font-size:clamp(38px,4.2vw,60px);line-height:.98}
+.last p{margin:0 0 24px;font-size:18.5px;line-height:1.5;color:#cfd5db;max-width:30em}
+.last .btn{display:flex}
+
+/* footer */
+.foot{background:#fff;padding:56px 40px 28px}
+.foot-grid{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,3fr) minmax(0,3fr);gap:36px 48px}
+.foot .brand{font-size:20px}
+.foot .tagline{margin:10px 0 0;font-size:16px;color:var(--ink-2);max-width:24em}
+.foot h3{margin:0 0 8px;font-weight:800;font-size:15px}
+.foot ul{list-style:none;margin:0;padding:0;font-size:16px}
+.foot li{padding:5px 0}
+.foot li a{text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s}
+.foot li a:hover{border-color:var(--orange)}
+.foot .small{display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px 32px;margin-top:44px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn .ic,.go .ic,.pm::before,.pm::after{transition:none}
+}
+
+@media (max-width:1000px){
+  .top{padding:0 18px}.top nav a:not(.touch){display:none}
+  .head{grid-template-columns:1fr;padding:26px 18px 22px;gap:26px}
+  .wrap{padding:0 8px 14px}
+  .row{grid-template-columns:38px repeat(31,minmax(0,1fr))}
+  .m{padding-left:4px;font-size:11px}.m span{display:none}
+  .d{height:26px;font-size:0}.d.pick::before{width:22px;height:22px;margin:-11px 0 0 -11px}
+  .row.hd > *{font-size:0}
+  .key{flex-wrap:wrap;gap:10px 18px}.key em{margin-left:0}
+  .back{padding:56px 18px 64px}
+  .track{grid-template-columns:1fr;border-top:0;border-left:2px solid #fff}
+  .track div,.track div + div{padding:0 0 30px 26px;border-left:0}
+  .track div::before,.track div + div::before{left:-9px;top:6px}
+  .track div:last-child::before{left:-13px;right:auto;top:2px}
+
+  .sec{padding:64px 18px}
+  .sec-head{grid-template-columns:1fr;gap:16px;margin-bottom:36px}
+  .agencies{margin:36px 18px 0;padding:18px 0}
+  .agencies li{padding:3px 16px}
+  .who-list{grid-template-columns:1fr}
+  .who-list li{padding:22px 0 24px}
+  .pain-close{margin-top:32px}
+  .pain-close p{font-size:22px}
+  .svcs{margin-top:36px}
+  .svc{grid-template-columns:1fr;gap:12px;padding:28px 0 30px}
+  .svc .tags{margin-top:6px}
+  .tags li:first-child{padding-top:8px;border-top:1px solid var(--line-2)}
+  .notice{padding:0 18px}
+  .notice-box{grid-template-columns:1fr;padding:26px 20px 24px}
+  .pkgs{grid-template-columns:1fr}
+  .pkg,.pkg:first-child,.pkg:last-child{padding:28px 0 32px}
+  .pkg.feature{padding:28px 20px 32px}
+  .pkg + .pkg{border-left:0;border-top:1px solid var(--line)}
+  .price{font-size:52px}
+  .compare summary{font-size:19px}
+  .about-grid{grid-template-columns:1fr;gap:36px;margin-top:32px}
+  .faq-grid{grid-template-columns:1fr;gap:32px}
+  .faq summary{font-size:18px}
+  .faq .ans{padding-right:0}
+  .last{grid-template-columns:1fr;gap:22px;padding:64px 18px 72px}
+  .foot{padding:44px 18px 26px}
+  .foot-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .foot-grid > :first-child{grid-column:1/-1}
+  .foot li{padding:8px 0}
+  .foot .small{margin-top:30px}
+}
+@media (max-width:600px){
+  .agencies li{padding:3px 12px;font-size:16px}
+  .sit li{grid-template-columns:1fr;gap:6px;padding:18px 0 20px}
+  .foot-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="arrow" viewBox="0 0 22 22"><path d="M3 11h15M12 5l6 6-6 6"/></symbol>
+  <symbol id="tick" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.8"/></symbol>
+  <symbol id="dash" viewBox="0 0 16 16"><path d="M4.5 8h7"/></symbol>
+</svg>
+<header class="top">
+  <a class="brand" href="https://accreditmyclinic.au/">Accredit My Clinic</a>
+  <nav aria-label="Main">
+    <a href="#how">How it works</a>
+    <a href="#services">What we do</a>
+    <a href="#packages">Packages</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a class="touch" href="https://accreditmyclinic.au/enquire/">Get in touch</a>
+  </nav>
+</header>
+
+<main id="main">
+  <section class="head">
+    <div>
+      <h1>RACGP accreditation, done properly.</h1>
+      <p class="lead">We get GP clinics ready for assessment day. The gap analysis, the manuals, the mock visit and every small fix in between. Your team keeps seeing patients.</p>
+    </div>
+    <form class="when" onsubmit="return false">
+      <label for="date">When is your assessment?</label>
+      <input id="date" type="date">
+      <output class="count" for="date" id="count" aria-live="polite"></output>
+      <p id="note">Example date shown. Choose yours here, or click a day on the planner.</p>
+      <a class="cta" href="https://accreditmyclinic.au/enquire/">Tell us about your clinic <svg viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11h15M12 5l6 6-6 6"/></svg></a>
+    </form>
+  </section>
+
+  <div class="wrap">
+    <div class="grid" id="grid" aria-label="Twelve month planner. Choose your assessment day."></div>
+    <div class="key"><span><i class="k1"></i>Today</span><span><i class="k2"></i>Time to get ready</span><span><i class="k3"></i>Assessment day</span><em>We sort what matters most and work backwards from the day.</em></div>
+  </div>
+
+  <!-- AGENCIES -->
+  <div class="agencies">
+    <p>We're independent, and we prepare you for whichever approved agency is assessing your clinic.</p>
+    <ul aria-label="Approved accrediting agencies">
+      <li>AGPAL</li>
+      <li>QPA</li>
+      <li>ACHS</li>
+      <li>Global-Mark</li>
+    </ul>
+  </div>
+
+  <!-- WHO WE WORK WITH -->
+  <section class="sec" id="who" aria-labelledby="who-h">
+    <div class="sec-head">
+      <h2 id="who-h">Built for clinics in the thick of it.</h2>
+      <p class="lede">This practice grew out of years spent managing GP clinics through every stage of accreditation, from first-time assessments to multi-site renewals. It's the kind of experience you only get from doing the work, not advising on it.</p>
+    </div>
+    <ul class="who-list">
+      <li>
+        <h3>First-time accreditation</h3>
+        <p>A new practice with no previous cycle to copy from. We set your systems up correctly the first time around.</p>
+      </li>
+      <li>
+        <h3>Multi-site GP practices</h3>
+        <p>One consistent standard across every location, with renewal cycles planned so they don't collide.</p>
+      </li>
+      <li>
+        <h3>No Practice Manager in place</h3>
+        <p>Nobody in the chair right now? We step in and run the process ourselves until there is.</p>
+      </li>
+      <li>
+        <h3>Urgent assessments</h3>
+        <p>The date is locked and time is short. We sort what matters most and work backwards from the day.</p>
+      </li>
+    </ul>
+  </section>
+
+  <!-- SOUND FAMILIAR -->
+  <section class="sec pain" aria-labelledby="pain-h">
+    <div class="sec-head">
+      <h2 id="pain-h">Accreditation has a way of landing at the worst time.</h2>
+      <p class="lede">Nobody plans to be behind. It usually happens because the one person who knew the process has gone, or because the clinic is simply too busy being a clinic.</p>
+    </div>
+    <ul class="sit">
+      <li><span>Staffing</span><p>Your Practice Manager has just left, and the assessment date isn't moving.</p></li>
+      <li><span>First time</span><p>You're new to the role and haven't been through accreditation before.</p></li>
+      <li><span>Capacity</span><p>Your team is at capacity and nobody has the room to own the process.</p></li>
+      <li><span>Stalled</span><p>You've started, but you're stuck, and the clock is ticking.</p></li>
+    </ul>
+    <div class="pain-close">
+      <p>This is exactly where we come in.</p>
+      <a class="btn" href="https://accreditmyclinic.au/enquire/">Tell us what's going on <svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS -->
+  <section class="back" id="how" aria-labelledby="how-h">
+    <h2 id="how-h">Three steps from first contact to accredited.</h2>
+    <p>No discovery workshops and no long onboarding. You tell us where things are at, and we get to work.</p>
+    <div class="track">
+      <div><h3>Tell us about your clinic.</h3><p>Fill in a short form. We review your situation and come back to you within 2 business days.</p></div>
+      <div><h3>We build your plan.</h3><p>A clear roadmap shaped around your assessment date, your gaps and what your team can realistically take on.</p></div>
+      <div><h3>We get you accredited.</h3><p>We work alongside your team, or step in fully, until every requirement is addressed and every standard is met.</p></div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO -->
+  <section class="sec services" id="services" aria-labelledby="services-h">
+    <h2 id="services-h">What working with us looks like.</h2>
+    <p class="lede">Every engagement starts with understanding where your clinic actually is. We review your documentation, find the gaps against the RACGP Standards and build the plan around your timeline and your team.</p>
+    <div class="svcs">
+      <article class="svc">
+        <h3>Document review and gap analysis</h3>
+        <p>We go through your Procedure Manual, Emergency Plan and core documentation line by line against the Standards. You get a clear picture of what's compliant, what needs work and what's missing entirely. No guesswork.</p>
+        <ul class="tags">
+          <li>Gap analysis report</li>
+          <li>Action checklist</li>
+          <li>Procedure Manual</li>
+          <li>Emergency Plan</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <h3>Mock accreditation assessment</h3>
+        <p>A full simulated visit that follows the real process, so your team knows exactly what to expect on the day. Problems get found early and fixed before they count.</p>
+        <ul class="tags">
+          <li>On-site across Greater Sydney</li>
+          <li>Remote for interstate clinics</li>
+          <li>Staff interview practice</li>
+        </ul>
+      </article>
+      <article class="svc">
+        <h3>Ongoing support and compliance guidance</h3>
+        <p>Depending on your package, we stay with you through the process. We re-check updated documents, prepare your team and make sure everything is in order before the real assessment. Questions get answered and things keep moving.</p>
+        <ul class="tags">
+          <li>Document re-checks</li>
+          <li>Team preparation</li>
+          <li>Assessment day support</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- 6TH EDITION -->
+  <section class="notice" aria-labelledby="notice-h">
+    <div class="notice-box">
+      <h2 id="notice-h">The 6th edition is out. Here's what that means for you.</h2>
+      <div>
+        <p>The RACGP has published the 6th edition of the Standards for general practices. For now, assessments are still run against the 5th edition, and the changeover arrangements are yet to be confirmed. We prepare you for the edition you'll actually be assessed on, and set your systems up so moving to the 6th isn't a second project.</p>
+        <div class="notice-foot">
+          <a class="go" href="https://accreditmyclinic.au/enquire/">Ask us about it <svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+          <span><i class="dot" aria-hidden="true"></i>Standards update, checked December 2026</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PACKAGES -->
+  <section class="sec" id="packages" aria-labelledby="packages-h">
+    <div class="sec-head">
+      <h2 id="packages-h">Three packages. Prices up front.</h2>
+      <p class="lede">Each package is built around a different kind of clinic. Not sure which one fits? Ask, and we'll tell you honestly, even if the answer is the smaller one.</p>
+    </div>
+
+    <div class="pkgs">
+      <article class="pkg">
+        <div class="pkg-top"><h3>Basic</h3></div>
+        <div class="price">$6,000</div>
+        <p class="fit">For clinics with a capable team who need a strong foundation and expert oversight to get started.</p>
+        <p class="plus">What you get</p>
+        <ul class="ticks">
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Initial on-site accreditation assessment</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Full documentation and compliance review</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Accreditation gap analysis report</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Accreditation action checklist</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Administration and compliance setup guidance</li>
+        </ul>
+        <a class="btn line" href="https://accreditmyclinic.au/enquire/?package=basic">Enquire about Basic <svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+
+      <article class="pkg feature">
+        <div class="pkg-top"><h3>Standard</h3><span class="badge"><i class="dot" aria-hidden="true"></i>Most requested</span></div>
+        <div class="price">$9,500</div>
+        <p class="fit">The full accreditation process: documentation, gap analysis, mock assessment and preparation right through to assessment day.</p>
+        <p class="plus">Everything in Basic, plus</p>
+        <ul class="ticks">
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Policy and Procedure Manual support</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Mock accreditation interview preparation</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Accreditation day support</li>
+        </ul>
+        <a class="btn" href="https://accreditmyclinic.au/enquire/?package=standard">Enquire about Standard <svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+
+      <article class="pkg">
+        <div class="pkg-top"><h3>Premium</h3></div>
+        <div class="price">$18,500</div>
+        <p class="fit">Accreditation plus everything needed to keep the clinic running in full compliance afterwards.</p>
+        <p class="plus">Everything in Standard, plus</p>
+        <ul class="ticks">
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Dedicated accreditation project management</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Practice Manager interview representation</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>PIP and WIP Medicare incentive assistance</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>IT assessment</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>HR management support</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>CPR training for all staff*</li>
+          <li><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg>Ongoing email support (7 day response)</li>
+        </ul>
+        <a class="btn line" href="https://accreditmyclinic.au/enquire/?package=premium">Enquire about Premium <svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </article>
+    </div>
+
+    <div class="pkg-foot">
+      <span>* CPR training is delivered by a certified external provider.</span>
+      <span>Not sure which one suits? <a href="https://accreditmyclinic.au/enquire/">Get in touch</a> and we'll point you in the right direction.</span>
+    </div>
+
+    <details class="compare">
+      <summary>Compare every inclusion side by side <span class="pm" aria-hidden="true"></span></summary>
+      <div class="table-scroll" role="region" aria-label="Package inclusions compared" tabindex="0">
+        <table class="cmp">
+          <thead>
+            <tr><th scope="col">Inclusion</th><th scope="col">Basic</th><th scope="col">Standard</th><th scope="col">Premium</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">Initial on-site accreditation assessment</th><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Full documentation and compliance review</th><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Accreditation gap analysis report</th><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Accreditation action checklist</th><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Administration and compliance setup guidance</th><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Policy and Procedure Manual support</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Mock accreditation interview preparation</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Accreditation day support</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">PIP and WIP Medicare incentive assistance</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="n hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">CPR training for all staff*</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="n hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">IT assessment</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="n hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">HR management support</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="n hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Ongoing email support (7 day response)</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="n hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Practice Manager interview representation</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="n hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+            <tr><th scope="row">Dedicated accreditation project management</th><td class="n"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="n hl"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#dash"/></svg><span class="vh">Not included</span></td><td class="y"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><use href="#tick"/></svg><span class="vh">Included</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </section>
+
+  <!-- ABOUT -->
+  <section class="sec about" id="about" aria-labelledby="about-h">
+    <h2 id="about-h">The work is hands-on and thorough. You won't be handed a folder of templates and left to work it out.</h2>
+    <div class="about-grid">
+      <div class="about-copy">
+        <p>Accredit My Clinic was built by a Practice Manager who has worked across GP clinics at every level of complexity, from single-GP practices preparing for their very first assessment to multi-site clinics managing several renewal cycles at once.</p>
+        <p>We sit alongside your team, or step in when there isn't one, to make sure accreditation is done properly and every standard is met.</p>
+        <p>We work with clinics across Australia. On-site visits are available across Greater Sydney, and remote support is available nationally on every package.</p>
+      </div>
+      <dl class="facts">
+        <div><dt>10+ years</dt><dd>Managing GP clinics and their accreditation cycles</dd></div>
+        <div><dt>Award-winning</dt><dd>Practice Manager, not a career consultant</dd></div>
+        <div><dt>Every standard met</dt><dd>That's the aim of every engagement, and nothing less</dd></div>
+        <div><dt>National coverage</dt><dd>On-site in Greater Sydney, remote everywhere else</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="sec" id="faq" aria-labelledby="faq-h">
+    <div class="faq-grid">
+      <div class="faq-side">
+        <h2 id="faq-h">Asked often.</h2>
+        <p>Can't see yours here? Email <a href="mailto:hello@accreditmyclinic.au">hello@accreditmyclinic.au</a> and we'll answer it directly.</p>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Which accreditation standards do you work with?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>We prepare clinics against the RACGP Standards for general practices. The assessment itself is carried out by an approved accrediting agency: AGPAL, QPA, ACHS or Global-Mark. We're independent of all four, and we prepare you for whichever one you've engaged.</p></div>
+        </details>
+        <details>
+          <summary>Are you preparing clinics for the 5th or the 6th edition?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Whichever one you'll be assessed against. The 6th edition has been published, but assessments are still run against the 5th for now and the changeover arrangements are yet to be confirmed. We'll check what applies to your assessment date before any work begins.</p></div>
+        </details>
+        <details>
+          <summary>Do we need to prepare anything before we start?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>We'll tell you exactly what to pull together after your first enquiry. It's usually your Procedure Manual, Emergency Plan, staff records and any existing accreditation documents. If things are incomplete or out of date, that's completely normal. It's what we're here for.</p></div>
+        </details>
+        <details>
+          <summary>How far in advance should we get in touch?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Ideally 12 weeks or more before your assessment date. That gives your team enough time to work through the gaps we find. Accreditation timelines aren't always predictable though, so if you're closer than you'd like, reach out anyway. We'll work with the time you have.</p></div>
+        </details>
+        <details>
+          <summary>Can you work with our clinic remotely?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Yes. On-site visits are available across Greater Sydney. For clinics elsewhere in NSW or interstate, we run the full service remotely: document review, gap analysis, mock assessment and ongoing support. Plenty of clinics get through accreditation with remote support alone.</p></div>
+        </details>
+        <details>
+          <summary>We're mid-cycle and behind. Can you still help?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Yes. We're used to stepping in at different points. Whether you're just getting started or already behind, we'll work out where you're at and the most efficient way forward.</p></div>
+        </details>
+        <details>
+          <summary>Do you work with single-GP clinics as well as larger practices?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Yes. We work with clinics of all sizes, from solo GP practices to larger multi-doctor clinics. The packages are set up for different levels of need, and we're happy to talk through which one suits you.</p></div>
+        </details>
+        <details>
+          <summary>How long does the process take from start to finish?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>It depends on the package, how far away your assessment date is and how quickly your team can get us what we need. Once we understand your situation, we'll give you a clear timeframe.</p></div>
+        </details>
+        <details>
+          <summary>What's the practical difference between Standard and Premium?<span class="pm" aria-hidden="true"></span></summary>
+          <div class="ans"><p>Standard covers the full accreditation process: documentation, gap analysis, mock assessment and preparation through to assessment day. Premium adds what you need to keep the clinic running in full compliance beyond accreditation, including an IT assessment, HR management support, PIP and WIP assistance, CPR training for all staff and ongoing email support.</p></div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSING CALL TO ACTION -->
+  <section class="last" aria-labelledby="last-h">
+    <h2 id="last-h">Let's get your clinic across the line.</h2>
+    <div>
+      <p>Tell us about your clinic and we'll come back to you within 2 business days with a straight answer on where you stand.</p>
+      <a class="btn" href="https://accreditmyclinic.au/enquire/">Tell us about your clinic <svg class="ic" viewBox="0 0 22 22" aria-hidden="true"><use href="#arrow"/></svg></a>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div>
+      <a class="brand" href="https://accreditmyclinic.au/">Accredit My Clinic</a>
+      <p class="tagline">RACGP accreditation specialists. Based in Sydney, working with clinics nationally.</p>
+    </div>
+    <div>
+      <h3>Site</h3>
+      <ul>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#services">What we do</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <ul>
+        <li><a href="mailto:hello@accreditmyclinic.au">hello@accreditmyclinic.au</a></li>
+        <li><a href="https://accreditmyclinic.au/enquire/">Enquiry form</a></li>
+        <li>Sydney, Australia</li>
+      </ul>
+    </div>
+  </div>
+  <div class="small">
+    <span>© 2026 Accredit My Clinic. All rights reserved.</span>
+    <span>An independent consultancy. Accreditation is awarded by your accrediting agency.</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'], DOW=['S','M','T','W','T','F','S'];
+  var grid=document.getElementById('grid'), input=document.getElementById('date'), count=document.getElementById('count'), note=document.getElementById('note');
+  var today=new Date(); today.setHours(0,0,0,0);
+  var first=new Date(today.getFullYear(),today.getMonth(),1);
+  var last=new Date(today.getFullYear(),today.getMonth()+12,0);
+  var pick=new Date(today); pick.setDate(pick.getDate()+112);
+  var touched=false;
+  function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+  function el(tag,cls,txt){var e=document.createElement(tag);e.className=cls;if(txt!=null)e.textContent=txt;return e;}
+  var tomorrow=new Date(today); tomorrow.setDate(tomorrow.getDate()+1);
+  input.min=iso(tomorrow); input.max=iso(last);
+
+  function build(focusPick){
+    grid.textContent='';
+    var hd=el('div','row hd'); hd.appendChild(el('div','',''));
+    for(var n=1;n<=31;n++) hd.appendChild(el('div','',n));
+    grid.appendChild(hd);
+    var k=0;
+    for(var i=0;i<12;i++){
+      var ms=new Date(first.getFullYear(),first.getMonth()+i,1), y=ms.getFullYear(), m=ms.getMonth();
+      var dim=new Date(y,m+1,0).getDate();
+      var row=el('div','row');
+      var lab=el('div','m',MON[m]); if(i===0||m===0){lab.appendChild(el('span','',y));}
+      row.appendChild(lab);
+      for(var d=1;d<=31;d++){
+        if(d>dim){row.appendChild(el('div','d x'));continue;}
+        var dt=new Date(y,m,d), t=dt.getTime(), b=el('button','d'); b.type='button';
+        var we=dt.getDay()===0||dt.getDay()===6; if(we) b.classList.add('we');
+        b.appendChild(el('i','',DOW[dt.getDay()]));
+        b.setAttribute('aria-label',dt.toLocaleDateString('en-AU',{weekday:'long',day:'numeric',month:'long',year:'numeric'}));
+        if(t<today.getTime()){b.classList.add('past');b.disabled=true;}
+        else if(t===today.getTime()){b.classList.add('today');b.disabled=true;b.appendChild(el('span','flag'+(d>26?' r':d<4?' l':''),'Today'));}
+        else if(t<pick.getTime()){b.classList.add('span');b.style.setProperty('--k',k++);}
+        else if(t===pick.getTime()){b.classList.add('pick');b.style.setProperty('--k',k);b.setAttribute('aria-pressed','true');b.appendChild(el('span','flag'+(d>24?' r':d<6?' l':''),'Assessment day'));if(focusPick)setTimeout(function(x){return function(){x.focus({preventScroll:true});};}(b),0);}
+        b.dataset.date=iso(dt);
+        row.appendChild(b);
+      }
+      grid.appendChild(row);
+    }
+    var days=Math.round((pick-today)/864e5), w=Math.floor(days/7);
+    count.textContent='';
+    count.appendChild(document.createTextNode(days<14?days+(days===1?' day':' days'):w+' weeks'));
+    count.appendChild(el('small','','until assessment day'));
+    input.value=iso(pick);
+    note.textContent=touched?'The date is locked and time is short? We sort what matters most and work backwards from the day.':'Example date shown. Choose yours here, or click a day on the planner.';
+  }
+  grid.addEventListener('click',function(e){
+    var b=e.target.closest('button.d'); if(!b||b.disabled) return;
+    var p=b.dataset.date.split('-'); pick=new Date(+p[0],+p[1]-1,+p[2]); touched=true; build(true);
+  });
+  input.addEventListener('change',function(){
+    if(!input.value) return; var p=input.value.split('-'), d=new Date(+p[0],+p[1]-1,+p[2]);
+    if(d<=today||d>last) return; pick=d; touched=true; build(false);
+  });
+  build(false);
+})();
+</script>
+</body>
+</html>
