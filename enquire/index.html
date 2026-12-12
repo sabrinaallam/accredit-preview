@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="en-AU" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Enquire | Accredit My Clinic (design preview)</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="description" content="Tell us about your GP clinic and get a tailored RACGP accreditation support plan. We reply within 2 business days. Packages from $6,000.">
+  <link rel="canonical" href="https://accreditmyclinic.au/enquire/">
+  <meta name="theme-color" content="#1c3a30">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Accredit My Clinic">
+  <meta property="og:title" content="Tell us about your clinic">
+  <meta property="og:description" content="A short form, and a reply within 2 business days.">
+  <meta property="og:url" content="https://accreditmyclinic.au/enquire/">
+  <meta property="og:image" content="https://accreditmyclinic.au/assets/og-image.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/apple-touch-icon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/styles.css">
+  <script>document.documentElement.className = 'js';</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-head" id="top">
+    <div class="wrap head-row">
+      <a class="brand" href="../" aria-label="Accredit My Clinic, home">
+        <svg viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1l11 4v9c0 7-4.5 12.5-11 15C6.5 26.5 2 21 2 14V5z" fill="currentColor"/><path d="M7.5 14.8l4 4 8-9.8" fill="none" stroke="#f5f0e7" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <span>Accredit My Clinic</span>
+      </a>
+      <button class="menu-btn" aria-label="Open menu" aria-expanded="false" aria-controls="nav">
+        <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h20M3 18h20"/></svg>
+      </button>
+      <nav class="nav" id="nav" aria-label="Main">
+        <a href="../#how">How it works</a>
+        <a href="../#services">What we do</a>
+        <a href="../#packages">Packages</a>
+        <a href="../#about">About</a>
+        <a href="../#faq">FAQ</a>
+        <a class="btn" href="mailto:hello@accreditmyclinic.au">Email us</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" class="enq">
+    <div class="wrap enq-grid">
+
+      <aside class="enq-side">
+        <h1>Tell us about your clinic.</h1>
+        <p class="lede rv">A few details is all we need. The more context you give us, the more useful our reply will be.</p>
+
+        <ol class="next rv">
+          <li><span class="n">01</span><div><strong>You send this form</strong><span>It takes about three minutes.</span></div></li>
+          <li><span class="n">02</span><div><strong>We review your situation</strong><span>Your dates, your gaps and what your team can take on.</span></div></li>
+          <li><span class="n">03</span><div><strong>You hear back within 2 business days</strong><span>With a straight answer and a suggested way forward.</span></div></li>
+        </ol>
+
+        <p class="direct rv">Rather write to us directly? <a href="mailto:hello@accreditmyclinic.au">hello@accreditmyclinic.au</a></p>
+      </aside>
+
+      <div class="form-card rv" style="--d:.15s" id="form-card">
+        <form id="enquiry" method="POST" novalidate onsubmit="return false">
+          <fieldset>
+            <legend>01 / About you</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input id="name" name="name" type="text" autocomplete="name" placeholder="Jane Smith" required>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="role">Your role</label>
+                <select id="role" name="role" required>
+                  <option value="">Select your role</option>
+                  <option>Practice Manager</option>
+                  <option>Clinic Owner</option>
+                  <option>GP</option>
+                  <option>Receptionist</option>
+                  <option>Nurse</option>
+                  <option>Other</option>
+                </select>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="jane@clinic.com.au" required>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="phone">Phone number <span class="opt">(optional)</span></label>
+                <input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="04XX XXX XXX">
+                <span class="err"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>02 / Your clinic</legend>
+            <div class="fields">
+              <div class="field">
+                <label for="clinicName">Clinic name</label>
+                <input id="clinicName" name="clinicName" type="text" autocomplete="organization" placeholder="Smith Street Medical Centre" required>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="clinicLocation">Clinic location</label>
+                <input id="clinicLocation" name="clinicLocation" type="text" placeholder="Suburb and state, e.g. Bondi, NSW" required>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="clinicSize">Clinic size</label>
+                <select id="clinicSize" name="clinicSize" required>
+                  <option value="">Select clinic size</option>
+                  <option>Solo GP</option>
+                  <option>Small (2-4 GPs)</option>
+                  <option>Medium (5-9 GPs)</option>
+                  <option>Large (10+ GPs)</option>
+                </select>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field">
+                <label for="accreditationBody">Accrediting agency</label>
+                <select id="accreditationBody" name="accreditationBody" required>
+                  <option value="">Select agency</option>
+                  <option>AGPAL</option>
+                  <option>QPA</option>
+                  <option>ACHS</option>
+                  <option>Global-Mark</option>
+                  <option>Not sure</option>
+                </select>
+                <span class="err" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset>
+            <legend>03 / Where things are at</legend>
+            <div class="fields">
+              <div class="field full" id="f-date">
+                <label id="l-date">Assessment date (approximate)</label>
+                <div class="chips-input" role="radiogroup" aria-labelledby="l-date">
+                  <label><input type="radio" name="assessmentDate" value="Within 3 months" required><span>Within 3 months</span></label>
+                  <label><input type="radio" name="assessmentDate" value="3-6 months"><span>3 to 6 months</span></label>
+                  <label><input type="radio" name="assessmentDate" value="6-12 months"><span>6 to 12 months</span></label>
+                  <label><input type="radio" name="assessmentDate" value="12+ months"><span>12+ months</span></label>
+                  <label><input type="radio" name="assessmentDate" value="Not sure yet"><span>Not sure yet</span></label>
+                </div>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field full" id="f-pkg">
+                <label id="l-pkg">Package you're interested in</label>
+                <div class="chips-input" role="radiogroup" aria-labelledby="l-pkg">
+                  <label><input type="radio" name="packageInterest" value="Basic ($6,000)" data-pkg="basic" required><span>Basic · $6,000</span></label>
+                  <label><input type="radio" name="packageInterest" value="Standard ($11,500)" data-pkg="standard"><span>Standard · $11,500</span></label>
+                  <label><input type="radio" name="packageInterest" value="Premium ($18,500)" data-pkg="premium"><span>Premium · $18,500</span></label>
+                  <label><input type="radio" name="packageInterest" value="Not sure yet"><span>Not sure yet</span></label>
+                </div>
+                <span class="err" aria-live="polite"></span>
+              </div>
+              <div class="field full">
+                <label for="situation">Tell us about your situation</label>
+                <textarea id="situation" name="situation" placeholder="What's going on at the clinic? Who's leading accreditation, what's done, what's worrying you." required></textarea>
+                <span class="err" aria-live="polite"></span>
+              </div>
+            </div>
+          </fieldset>
+
+          <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <input type="hidden" name="_subject" value="New enquiry from accreditmyclinic.au">
+
+          <div class="form-actions">
+            <p id="preview-note" role="status" style="margin:0 0 14px;font-size:14px;line-height:1.5;color:#14231d"><strong>Design preview.</strong> This form does not send anything.</p>
+            <button class="btn" type="submit" id="send">Send enquiry <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M2 8h11M9 4l4 4-4 4"/></svg></button>
+            <small>We only use these details to reply to your enquiry.</small>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+        </form>
+
+        <div class="thanks" id="thanks" hidden tabindex="-1">
+          <div class="tick"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg></div>
+          <h2>Thank you. <em>It's with us.</em></h2>
+          <p>We've received your enquiry and will be in touch within 2 business days.</p>
+          <p><a class="link-arrow" href="../">Back to the home page</a></p>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <a class="brand" href="../">
+            <svg viewBox="0 0 26 30" aria-hidden="true"><path d="M13 1l11 4v9c0 7-4.5 12.5-11 15C6.5 26.5 2 21 2 14V5z" fill="currentColor"/><path d="M7.5 14.8l4 4 8-9.8" fill="none" stroke="#14231d" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span>Accredit My Clinic</span>
+          </a>
+          <p class="tagline">RACGP accreditation specialists. Based in Sydney, working with clinics nationally.</p>
+        </div>
+        <div>
+          <h4>Site</h4>
+          <ul>
+            <li><a href="../#how">How it works</a></li>
+            <li><a href="../#services">What we do</a></li>
+            <li><a href="../#packages">Packages</a></li>
+            <li><a href="../#faq">FAQ</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@accreditmyclinic.au">hello@accreditmyclinic.au</a></li>
+            <li>Sydney, Australia</li>
+          </ul>
+        </div>
+      </div>
+      <div class="small">
+        <span>© <span data-year>2026</span> Accredit My Clinic. All rights reserved.</span>
+        <span>An independent consultancy. Accreditation is awarded by your accrediting agency.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    /* Design preview only: stop the form before anything can be sent. */
+    document.addEventListener('submit', function (e) {
+      e.preventDefault(); e.stopImmediatePropagation();
+      var n = document.getElementById('preview-note');
+      if (n) { n.innerHTML = '<strong>Nothing was sent.</strong> This is a design preview, so the form is switched off.'; n.scrollIntoView({block: 'center'}); }
+    }, true);
+  </script>
+  <script src="../assets/script.js" defer></script>
+</body>
+</html>
